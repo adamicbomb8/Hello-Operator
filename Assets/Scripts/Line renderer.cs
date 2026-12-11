@@ -4,7 +4,7 @@ public class Linerenderer : MonoBehaviour
 {
 
     private LineRenderer lr;
-    private Transform[] points;
+    private Vector2[] points;
 
     private void Awake()
     {
@@ -13,7 +13,7 @@ public class Linerenderer : MonoBehaviour
 
 
 
-    public void SetUpLine(Transform[] points)
+    public void SetUpLine(Vector2[] points)
     {
         lr.positionCount = points.Length;
         this.points = points;
@@ -24,7 +24,7 @@ public class Linerenderer : MonoBehaviour
     {
         for (int i = 0; i < points.Length; i++)
         {
-            lr.SetPosition(i, points[i].position);
+            lr.SetPosition(i, points[i]);
         }
     }
 

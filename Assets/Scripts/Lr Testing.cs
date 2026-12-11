@@ -1,23 +1,21 @@
-using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
-using System.Threading.Tasks.Dataflow;
+using UnityEngine;
 
 public class LrTesting : MonoBehaviour
 {
 
-    List<float> points = new List<float>();
     [SerializeField] private Line_renderer line;
 
-    public float topHoleNum;
+    [SerializeField] private Clicker topHoleNum;
     public float bottomHoleNum;
 
 
 
     private void Start()
     {
-        points = (topHoleNum, 2.5, bottomHoleNum, -3.8);
+        topHoleNum = GetComponent<Clicker>();
 
-        line.SetUpLine(points);
     }
 
 

@@ -1,0 +1,57 @@
+using UnityEngine;
+using System.Collections.Generic;
+using System.Linq;
+
+public class Call_Generator : MonoBehaviour
+{
+    [SerializeField] private float randomTime;
+
+    [Header("Calls")]
+    public int topHoleCall;
+    public int bottomHoleCall;
+    public int dial;
+
+    [SerializeField] private int callInstances; 
+
+    public List<int> CallComingIn = new List<int>();
+
+    void Start()
+    {
+        randomTime = Random.Range(3, 13);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (randomTime > 0.1)
+        {
+            randomTime -= Time.deltaTime;
+        }
+        else
+        {
+            randomTime = Random.Range(3, 13);
+            Call();
+        }
+
+    }
+
+    public void Call()
+    {
+        topHoleCall = Random.Range(1, 9);
+        bottomHoleCall = Random.Range(1, 9);
+        dial = Random.Range(1, 12);
+
+        CallComingIn.Add(topHoleCall);
+
+        callInstances = CallComingIn.Count(n => n == topHoleCall);
+
+
+        if (callInstances == 2)
+        {
+            CallComingIn.Remove(topHoleCall);
+            Call();
+        }
+    }
+
+
+}

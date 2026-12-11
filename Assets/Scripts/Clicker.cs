@@ -3,8 +3,13 @@ using UnityEngine.InputSystem;
 public class Clicker : MonoBehaviour
 {
 
-    public float holeNumTop;
+    public float topHoleNum;
 
+
+    void Start()
+    {
+        
+    }
 
 
 }
