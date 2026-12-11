@@ -12,25 +12,44 @@ public class Call_Generator : MonoBehaviour
     public int dial;
 
     [SerializeField] private int callInstances; 
+    [SerializeField] private int Calls; 
+
+    [SerializeField] private bool Overflow;
 
     public List<int> CallComingIn = new List<int>();
 
     void Start()
     {
-        randomTime = Random.Range(3, 13);
+        randomTime = Random.Range(3, 15);
     }
 
     // Update is called once per frame
     void Update()
     {
+
+        Calls = CallComingIn.Count;        
+
+        if (Calls == 8)
+        {
+            Overflow = true;
+        }
+        else
+        {
+            Overflow = false;
+        }
+
         if (randomTime > 0.1)
         {
             randomTime -= Time.deltaTime;
         }
         else
         {
-            randomTime = Random.Range(3, 13);
-            Call();
+            randomTime = Random.Range(3, 15);
+            
+            if (Overflow = false)
+            {
+                Call();
+            }
         }
 
     }
@@ -45,8 +64,7 @@ public class Call_Generator : MonoBehaviour
 
         callInstances = CallComingIn.Count(n => n == topHoleCall);
 
-
-        if (callInstances == 2)
+        if (callInstances == 2 && Overflow = false)
         {
             CallComingIn.Remove(topHoleCall);
             Call();
