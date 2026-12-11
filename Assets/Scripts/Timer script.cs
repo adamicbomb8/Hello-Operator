@@ -9,20 +9,18 @@ public class Timerscript : MonoBehaviour
 
     void Start()
     {
-        timerOver = false;
-        currentTime = 480;
+        currentTime = 61;   
     }
 
     void Update()
     {
-        if (currentTime < 539.9 && timerOver != true)
+        if (currentTime > 0.1)
         {
-            currentTime += Time.deltaTime;
+            currentTime -= Time.deltaTime;
         }
         else
         {
-            currentTime = 540;
-            timerOver = true;
+            currentTime = 0;
         }
 
         
