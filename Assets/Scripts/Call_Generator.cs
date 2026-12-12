@@ -6,7 +6,7 @@ public class Call_Generator : MonoBehaviour
 {
     [SerializeField] private float randomTime;
 
-    [Header("Call_Overflow_Logic")]
+    [Header("Call Overflow Logic")]
 
     public int topHoleCall;
     private int callComing;
@@ -19,7 +19,7 @@ public class Call_Generator : MonoBehaviour
     public List<int> CallComingIn = new List<int>();
 
 
-    [Header("Call_Instances")]
+    [Header("Call Instances")]
 
     public bool callInstance1;
     public bool callInstance2;
@@ -36,6 +36,16 @@ public class Call_Generator : MonoBehaviour
         
         //set random time
         randomTime = Random.Range(3, 10);
+
+        callInstance1 = false;
+        callInstance2 = false;
+        callInstance3 = false;
+        callInstance4 = false;
+        callInstance5 = false;
+        callInstance6 = false;
+        callInstance7 = false;
+        callInstance8 = false;
+    
     }
 
     // Update is called once per frame
@@ -70,15 +80,47 @@ public class Call_Generator : MonoBehaviour
             if (Overflow == false)
             {
                 Call();
+                CallComingFromBool();
             }
         }
-
+        
     }
 
     //calls needs logic
-    public void CallNeeds()
+    public void CallComingFromBool()
     {
-
+        if (topHoleCall == 1)
+        {
+            callInstance1 = true;
+        }
+        else if (topHoleCall == 2)
+        {
+            callInstance2 = true;
+        }
+        else if (topHoleCall == 3)
+        {
+            callInstance3 = true;
+        }
+        else if (topHoleCall == 4)
+        {
+            callInstance4 = true;
+        }
+        else if (topHoleCall == 5)
+        {
+            callInstance5 = true;
+        }
+        else if (topHoleCall == 6)
+        {
+            callInstance6 = true;
+        }
+        else if (topHoleCall == 7)
+        {
+            callInstance7 = true;
+        }
+        else if (topHoleCall == 8)
+        {
+            callInstance8 = true;
+        }
     }
 
 
@@ -88,7 +130,7 @@ public class Call_Generator : MonoBehaviour
 
 
     //make random hole that needs call
-    public int Call()
+    public int Call() 
     {
         topHoleCall = Random.Range(1, 9);
 
@@ -97,18 +139,19 @@ public class Call_Generator : MonoBehaviour
         callInstances = CallComingIn.Count(n => n == topHoleCall);
 
         //repeat checker + overflow check to not crash
-        if (callInstances == 2 && Overflow == false);
+        if (callInstances == 2 && Overflow == false)
         {
             CallComingIn.Remove(topHoleCall);
-            Call(); 
+            Call() ; 
         }
-        if(callInstances != 2 && Overflow == false);
+        else if(callInstances != 2 && Overflow == false)
         {
             //used for call needs
             int topHoleCall = callComing; 
+            CallComingFromBool();
             return (callComing);   
         }
-        if(Overflow == true);
+        else if(Overflow == true);
         {
             callComing = 0;
         }
