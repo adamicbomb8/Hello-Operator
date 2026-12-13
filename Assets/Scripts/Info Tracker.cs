@@ -24,7 +24,8 @@ public class Info_Tracker : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        HoleNumT = CurrentOutput;
+        HoleNumB = CurrentInput;
     }
 
 }
