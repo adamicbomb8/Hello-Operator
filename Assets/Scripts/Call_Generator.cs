@@ -4,7 +4,7 @@ using System.Linq;
 
 public class Call_Generator : MonoBehaviour
 {
-    [SerializeField] private float randomTime;
+    [SerializeField] private float RandomTime;
 
     [Header("Call Overflow Logic")]
 
@@ -21,21 +21,55 @@ public class Call_Generator : MonoBehaviour
 
     [Header("Call Instances")]
 
-    public bool callInstance1;
-    public bool callInstance2;
-    public bool callInstance3;
-    public bool callInstance4;
-    public bool callInstance5;
-    public bool callInstance6;
-    public bool callInstance7;
-    public bool callInstance8;
+    [SerializeField] public bool callInstance1;
+    [SerializeField] public int dial1;
+    [SerializeField] public int output1;
+
+    [SerializeField] public bool callInstance2;
+    [SerializeField] public int dial2;
+    [SerializeField] public int output2;
+
+    [SerializeField] public bool callInstance3;
+    [SerializeField] public int dial3;
+    [SerializeField] public int output3;
+
+    [SerializeField] public bool callInstance4;
+    [SerializeField] public int dial4;
+    [SerializeField] public int output4;
+
+    [SerializeField] public bool callInstance5;
+    [SerializeField] public int dial5;
+    [SerializeField] public int output5;  
+
+    [SerializeField] public bool callInstance6;
+    [SerializeField] public int dial6;
+    [SerializeField] public int output6;
+
+    [SerializeField] public bool callInstance7;
+    [SerializeField] public int dial7;
+    [SerializeField] public int output7;
+
+    [SerializeField] public bool callInstance8;
+    [SerializeField] public int dial8;
+    [SerializeField] public int output8;
+
+
+    [Header("Current State")]
+
+    [SerializeField] private HoleChecker1 CurrentInput;
+    [SerializeField] private HoleChecker1 CurrentOutput;
+    [SerializeField] private HoleChecker1 CurrentDial;
+
 
 
     void Start()
     {
+        CurrentOutput = GetComponent<HoleChecker1>();
+        CurrentDial = GetComponent<HoleChecker1>();
+        CurrentInput = GetComponent<HoleChecker1>();
         
-        //set random time
-        randomTime = Random.Range(3, 10);
+        //set Random time
+        RandomTime = Random.Range(3, 10);
 
         callInstance1 = false;
         callInstance2 = false;
@@ -66,21 +100,22 @@ public class Call_Generator : MonoBehaviour
             Overflow = false;
         }
 
-        //random timer
-        if (randomTime > 0.1)
+        //Random timer
+        if (RandomTime > 0.1)
         {
-            randomTime -= Time.deltaTime;
+            RandomTime -= Time.deltaTime;
         }
         else
         {
-            //make new time for random timer
-            randomTime = Random.Range(3, 10);
+            //make new time for Random timer
+            RandomTime = Random.Range(3, 10);
             
             //if there is no overflow it can make another call when timer done
             if (Overflow == false)
             {
                 Call();
                 CallComingFromBool();
+                CallNeeds();
             }
         }
         
@@ -124,12 +159,56 @@ public class Call_Generator : MonoBehaviour
     }
 
 
+    public void CallNeeds()
+    {
+        if (callInstance1)
+        {
+            output1 = Random.Range(1, 9);
+            dial1 = Random.Range(1, 12);
+        }
+        if (callInstance2)
+        {
+            output2 = Random.Range(1, 9);
+            dial2 = Random.Range(1, 12);
+        }
+        if (callInstance3)
+        {
+            output3 = Random.Range(1, 9);
+            dial3 = Random.Range(1, 12);
+        }
+        if (callInstance4)
+        {
+            output4 = Random.Range(1, 9);
+            dial4 = Random.Range(1, 12);
+        }
+        if (callInstance5)
+        {
+            output5 = Random.Range(1, 9);
+            dial5 = Random.Range(1, 12);
+        }
+        if (callInstance6)
+        {
+            output6 = Random.Range(1, 9);
+            dial6 = Random.Range(1, 12);
+        }
+        if (callInstance7)
+        {
+            output7 = Random.Range(1, 9);
+            dial7 = Random.Range(1, 12);
+        }
+        if (callInstance8)
+        {
+            output8 = Random.Range(1, 9);
+            dial8 = Random.Range(1, 12);
+        }
+    }
 
 
 
 
 
-    //make random hole that needs call
+
+    //make Random hole that needs call
     public int Call() 
     {
         topHoleCall = Random.Range(1, 9);

@@ -1,0 +1,4 @@
+repository "Hello Operator/Hello Operator@3574148400116@cloud"
+  path "/"
+    br "/main"
+    co "/main"
