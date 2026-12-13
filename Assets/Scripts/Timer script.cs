@@ -7,13 +7,25 @@ public class Timerscript : MonoBehaviour
     [SerializeField] float currentTime;
     public bool timerOver;
 
+    [SerializeField] Call_Generator score;
+    [SerializeField] TextMeshProUGUI EndScore;
+    [SerializeField] private GameObject endScreenPanel;
+    [SerializeField] private TextMeshProUGUI finalScoreText;
+
     void Start()
     {
         currentTime = 61;   
+        endScreenPanel.SetActive(false);
     }
 
     void Update()
     {
+
+
+        score = FindFirstObjectByType<Call_Generator>();
+
+
+
         if (currentTime > 0.1)
         {
             currentTime -= Time.deltaTime;
@@ -21,6 +33,10 @@ public class Timerscript : MonoBehaviour
         else
         {
             currentTime = 0;
+            Time.timeScale = 0f;
+            endScreenPanel.SetActive(true);
+
+            EndScore.text = ("Calls Total: " + score);
         }
 
         

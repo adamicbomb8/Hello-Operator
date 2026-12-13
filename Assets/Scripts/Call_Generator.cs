@@ -86,11 +86,18 @@ public class Call_Generator : MonoBehaviour
     [SerializeField] private TextMeshProUGUI needs7;
     [SerializeField] private TextMeshProUGUI needs8;
 
+
+    [Header("Score")]
+    
+    [SerializeField] public TextMeshProUGUI ScoreBoard;
+    [SerializeField] public int score;
+
     void Start()
     {
-        
+
+
         //set Random time
-        RandomTime = Random.Range(3, 10);
+        RandomTime = Random.Range(3, 5);
 
         callInstance1 = false;
         callInstance2 = false;
@@ -107,10 +114,8 @@ public class Call_Generator : MonoBehaviour
     void Update()
     {
 
-        int HoleNumT = GetComponent<Toggle_Logic>().HoleNumT;
-        int HoleNumB = GetComponent<Toggle_Logic_Bottom>().HoleNumB;
-
-        
+        HoleNumT = FindFirstObjectByType<Toggle_Logic>();
+        HoleNumB = FindFirstObjectByType<Toggle_Logic_Bottom>();
 
 
         //how many calls there are 0-8
@@ -135,7 +140,7 @@ public class Call_Generator : MonoBehaviour
         else
         {
             //make new time for Random timer
-            RandomTime = Random.Range(3, 10);
+            RandomTime = Random.Range(3, 5);
             
             //if there is no overflow it can make another call when timer done
             if (Overflow == false)
@@ -146,6 +151,8 @@ public class Call_Generator : MonoBehaviour
             }
         }
         callChecker();
+
+        ScoreBoard.text = ("Calls: " + score);
         
     }
 
@@ -198,42 +205,75 @@ public class Call_Generator : MonoBehaviour
         if (output1 == HoleNumBValue && callInstance1 && HoleNumTValue == 1)
         {
             callInstance1 = false;
+
             output1 = 0;
+            needs1.text = (output1 + "");
+            score += 1;
+            callInstance1 = false;
+            alreadyRandomizedCall1 = false;
         }
         if (output2 == HoleNumBValue && callInstance2 && HoleNumTValue == 2)
         {
             callInstance1 = false;
             output2 = 0;
+            needs2.text = (output2 + "");
+            score += 1;
+            callInstance2 = false;
+            alreadyRandomizedCall2 = false;
         }
         if (output3 == HoleNumBValue && callInstance3 && HoleNumTValue == 3)
         {
             callInstance1 = false;
             output3 = 0;
+            needs3.text = (output3 + "");
+            score += 1;
+            callInstance3 = false;
+            alreadyRandomizedCall3 = false;
         }
         if (output4 == HoleNumBValue && callInstance4 && HoleNumTValue == 4)
         {
             callInstance1 = false;
             output4 = 0;
+            needs4.text = (output4 + "");
+            score += 1;
+            callInstance4 = false;
+            alreadyRandomizedCall4 = false;
         }
         if (output5 == HoleNumBValue && callInstance5 && HoleNumTValue == 5)
         {
             callInstance1 = false;
             output5 = 0;
+            needs5.text = (output5 + "");
+            score += 1;
+            callInstance5 = false;
+            alreadyRandomizedCall5 = false;
         }
         if (output6 == HoleNumBValue && callInstance6 && HoleNumTValue == 6)
         {
             callInstance1 = false;
             output6 = 0;
+            needs6.text = (output6 + "");
+            score += 1;
+            callInstance6 = false;
+            alreadyRandomizedCall6 = false;
         }
         if (output7 == HoleNumBValue && callInstance7 && HoleNumTValue == 7)
         {
             callInstance1 = false;
             output7 = 0;
+            needs7.text = (output7 + "");
+            score += 1;
+            callInstance7 = false;
+            alreadyRandomizedCall7 = false;
         }
         if (output8 == HoleNumBValue && callInstance8 && HoleNumTValue == 8)
         {
             callInstance1 = false;
             output8 = 0;
+            needs8.text = (output8 + "");
+            score += 1;
+            callInstance8 = false;
+            alreadyRandomizedCall8 = false;
         }
     }
 
@@ -247,7 +287,7 @@ public class Call_Generator : MonoBehaviour
             dial1 = Random.Range(1, 12);
             needs1.text = (output1 + "");
             alreadyRandomizedCall1 = true;
-
+            CallComingIn.Remove(1);
         }
         if (callInstance2 && !alreadyRandomizedCall2)
         {
@@ -255,6 +295,7 @@ public class Call_Generator : MonoBehaviour
             dial2 = Random.Range(1, 12);
             needs2.text = (output2 + "");
             alreadyRandomizedCall2 = true;
+            CallComingIn.Remove(2);
         }
         if (callInstance3 && !alreadyRandomizedCall3)
         {
@@ -262,6 +303,7 @@ public class Call_Generator : MonoBehaviour
             dial3 = Random.Range(1, 12);
             needs3.text = (output3 + "");
             alreadyRandomizedCall3 = true;
+            CallComingIn.Remove(3);
         }
         if (callInstance4 && !alreadyRandomizedCall4)
         {
@@ -269,6 +311,7 @@ public class Call_Generator : MonoBehaviour
             dial4 = Random.Range(1, 12);
             needs4.text = (output4 + "");
             alreadyRandomizedCall4 = true;
+            CallComingIn.Remove(4);
         }
         if (callInstance5 && !alreadyRandomizedCall5)
         {
@@ -276,6 +319,7 @@ public class Call_Generator : MonoBehaviour
             dial5 = Random.Range(1, 12);
             needs5.text = (output5 + "");
             alreadyRandomizedCall5 = true;
+            CallComingIn.Remove(5);
         }
         if (callInstance6 && !alreadyRandomizedCall6)
         {
@@ -283,6 +327,7 @@ public class Call_Generator : MonoBehaviour
             dial6 = Random.Range(1, 12);
             needs6.text = (output6 + "");
             alreadyRandomizedCall6 = true;
+            CallComingIn.Remove(6);
         }
         if (callInstance7 && !alreadyRandomizedCall7)
         {
@@ -290,6 +335,7 @@ public class Call_Generator : MonoBehaviour
             dial7 = Random.Range(1, 12);
             needs7.text = (output7 + "");
             alreadyRandomizedCall7 = true;
+            CallComingIn.Remove(7);
         }
         if (callInstance8 && !alreadyRandomizedCall8)
         {
@@ -297,6 +343,7 @@ public class Call_Generator : MonoBehaviour
             dial8 = Random.Range(1, 12);
             needs8.text = (output8 + "");
             alreadyRandomizedCall8 = true;
+            CallComingIn.Remove(8);
         }
     }
 

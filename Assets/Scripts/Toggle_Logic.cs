@@ -21,31 +21,31 @@ public class Toggle_Logic : MonoBehaviour
                 break;
             case 1:
                 Debug.Log("Hole 2");
-                HoleNumT = 1;
+                HoleNumT = 2;
                 break;
             case 2:
                 Debug.Log("Hole 3");
-                HoleNumT = 1;
+                HoleNumT = 3;
                 break;
             case 3:
                 Debug.Log("Hole 4");
-                HoleNumT = 1;
+                HoleNumT = 4;
                 break;
             case 4:
                 Debug.Log("Hole 5");
-                HoleNumT = 1;
+                HoleNumT = 5;
                 break;
             case 5:
                 Debug.Log("Hole 6");
-                HoleNumT = 1;
+                HoleNumT = 6;
                 break;
             case 6:
                 Debug.Log("Hole 7");
-                HoleNumT = 1;
+                HoleNumT = 7;
                 break;
             case 7:
                 Debug.Log("Hole 8");
-                HoleNumT = 1;
+                HoleNumT = 8;
                 break;
             default:
                 Debug.LogWarning("No hole selected");
