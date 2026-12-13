@@ -51,7 +51,7 @@ public class Timerscript : MonoBehaviour
             {
                 HowYadid.text = ("Quota Complete");
             }
-            else if (scoreInt >= 37)
+            else if (scoreInt >= 40)
             {
                 HowYadid.text = ("Better than the founder!");
             }
