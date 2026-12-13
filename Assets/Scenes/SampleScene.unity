@@ -1793,10 +1793,10 @@ RectTransform:
   - {fileID: 473606739}
   m_Father: {fileID: 253114886}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 322.71, y: -186.8}
-  m_SizeDelta: {x: 133.93, y: 54.9334}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: -77.29001, y: 38.199997}
+  m_SizeDelta: {x: 133.93, y: 54.933395}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &479196247
 MonoBehaviour:
