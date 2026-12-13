@@ -103,7 +103,7 @@ public class Call_Generator : MonoBehaviour
 
 
         //set Random time
-        RandomTime = Random.Range(2, 5);
+        RandomTime = Random.Range(0.5f, 3);
 
         callInstance1 = false;
         callInstance2 = false;
@@ -146,7 +146,7 @@ public class Call_Generator : MonoBehaviour
         else
         {
             //make new time for Random timer
-            RandomTime = Random.Range(2, 5);
+            RandomTime = Random.Range(0.5f, 3);
             
             //if there is no overflow it can make another call when timer done
             if (Overflow == false)
@@ -158,7 +158,7 @@ public class Call_Generator : MonoBehaviour
         }
         callChecker();
 
-        ScoreBoard.text = ("Calls: " + score);
+        ScoreBoard.text = ("Calls: " + score + "/30");
 
         
         

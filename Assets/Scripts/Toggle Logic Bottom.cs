@@ -8,7 +8,7 @@ public class Toggle_Logic_Bottom : MonoBehaviour
 
     public int GetValue()
     {
-        return HoleNumB; // Return the value of holeNumT
+        return HoleNumB;
     }
 
     public void WhichBottomHoleSelected(int toggleIndex)
