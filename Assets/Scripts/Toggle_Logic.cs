@@ -6,6 +6,11 @@ public class Toggle_Logic : MonoBehaviour
 
     [SerializeField] public int HoleNumT;
 
+    public int GetValue()
+    {
+        return HoleNumT; // Return the value of holeNumT
+    }
+
     public void WhichHoleSelected(int toggleIndex)
     {
         switch (toggleIndex)

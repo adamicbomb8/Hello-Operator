@@ -1077,37 +1077,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 300087376}
   m_CullTransparentMesh: 1
---- !u!1 &301679112
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 301679113}
-  m_Layer: 0
-  m_Name: Holes/Dials
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &301679113
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 301679112}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.50306, y: -1.33548, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &309728130
 GameObject:
   m_ObjectHideFlags: 0
@@ -2526,7 +2495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fafe2cfe61f6974895a912c3755e8f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ToggleGroup
-  m_AllowSwitchOff: 1
+  m_AllowSwitchOff: 0
 --- !u!114 &1044237020
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2677,6 +2646,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1054993736}
   m_CullTransparentMesh: 1
+--- !u!1 &1288146909
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1288146910}
+  - component: {fileID: 1288146911}
+  m_Layer: 0
+  m_Name: InputTracker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1288146910
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1288146909}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 945.4353, y: 527.33826, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1288146911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1288146909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a0ca3ce3459764c92d45950d3cce14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Info_Tracker
+  CurrentOutput: 0
+  CurrentInput: 0
+  CurrentDial: 0
+  HoleNumT: {fileID: 1044237020}
+  HoleNumB: {fileID: 1787383159}
 --- !u!1 &1343954564
 GameObject:
   m_ObjectHideFlags: 0
@@ -2806,9 +2824,10 @@ MonoBehaviour:
   dial8: 0
   output8: 0
   alreadyRandomizedCall8: 0
-  CurrentInput: {fileID: 0}
-  CurrentOutput: {fileID: 0}
-  CurrentDial: {fileID: 0}
+  HoleNumT: {fileID: 1044237020}
+  HoleNumB: {fileID: 1787383159}
+  HoleNumTValue: 0
+  HoleNumBValue: 0
   testNum: 0
   needs1: {fileID: 370190797}
   needs2: {fileID: 1949066832}
@@ -3901,7 +3920,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fafe2cfe61f6974895a912c3755e8f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ToggleGroup
-  m_AllowSwitchOff: 1
+  m_AllowSwitchOff: 0
 --- !u!114 &1787383159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4614,5 +4633,5 @@ SceneRoots:
   - {fileID: 253114886}
   - {fileID: 1343954566}
   - {fileID: 1976250180}
-  - {fileID: 301679113}
   - {fileID: 1354587519}
+  - {fileID: 1288146910}

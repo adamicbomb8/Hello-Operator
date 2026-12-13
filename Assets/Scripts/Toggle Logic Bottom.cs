@@ -6,6 +6,11 @@ public class Toggle_Logic_Bottom : MonoBehaviour
 
     [SerializeField] public int HoleNumB;
 
+    public int GetValue()
+    {
+        return HoleNumB; // Return the value of holeNumT
+    }
+
     public void WhichBottomHoleSelected(int toggleIndex)
     {
         switch (toggleIndex)

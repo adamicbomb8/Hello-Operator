@@ -65,9 +65,11 @@ public class Call_Generator : MonoBehaviour
 
     [Header("Current State")]
 
-    [SerializeField] private Info_Tracker CurrentInput;
-    [SerializeField] private Info_Tracker CurrentOutput;
+    [SerializeField] private Toggle_Logic HoleNumT;
+    [SerializeField] private Toggle_Logic_Bottom HoleNumB;
 
+    public int HoleNumTValue;
+    public int HoleNumBValue;
 
     public int testNum;
 
@@ -86,13 +88,6 @@ public class Call_Generator : MonoBehaviour
 
     void Start()
     {
-
-
-        CurrentOutput = GetComponent<Info_Tracker>();
-        CurrentInput = GetComponent<Info_Tracker>();
-
-        public int currentOut;
-        public int currentIn;
         
         //set Random time
         RandomTime = Random.Range(3, 10);
@@ -112,8 +107,11 @@ public class Call_Generator : MonoBehaviour
     void Update()
     {
 
-        currentOut = CurrentOutput;
-        currentIn = CurrentInput;
+        int HoleNumT = GetComponent<Toggle_Logic>().HoleNumT;
+        int HoleNumB = GetComponent<Toggle_Logic_Bottom>().HoleNumB;
+
+        
+
 
         //how many calls there are 0-8
         Calls = CallComingIn.Count;        
@@ -147,6 +145,7 @@ public class Call_Generator : MonoBehaviour
                 CallNeeds();
             }
         }
+        callChecker();
         
     }
 
@@ -190,42 +189,48 @@ public class Call_Generator : MonoBehaviour
 
     public void callChecker()
     {
-        if (output1 == currentIn && callInstance1 && currentOut == 1)
+
+        int HoleNumTValue = HoleNumT.GetValue(); // Assuming GetValue() returns an int
+        int HoleNumBValue = HoleNumB.GetValue();
+
+
+
+        if (output1 == HoleNumBValue && callInstance1 && HoleNumTValue == 1)
         {
             callInstance1 = false;
             output1 = 0;
         }
-        if (output2 == currentIn && callInstance2 && currentOut == 2)
+        if (output2 == HoleNumBValue && callInstance2 && HoleNumTValue == 2)
         {
             callInstance1 = false;
             output2 = 0;
         }
-        if (output3 == currentIn && callInstance3 && currentOut == 3)
+        if (output3 == HoleNumBValue && callInstance3 && HoleNumTValue == 3)
         {
             callInstance1 = false;
             output3 = 0;
         }
-        if (output4 == currentIn && callInstance4 && currentOut == 4)
+        if (output4 == HoleNumBValue && callInstance4 && HoleNumTValue == 4)
         {
             callInstance1 = false;
             output4 = 0;
         }
-        if (output5 == currentIn && callInstance5 && currentOut == 5)
+        if (output5 == HoleNumBValue && callInstance5 && HoleNumTValue == 5)
         {
             callInstance1 = false;
             output5 = 0;
         }
-        if (output6 == currentIn && callInstance6 && currentOut == 6)
+        if (output6 == HoleNumBValue && callInstance6 && HoleNumTValue == 6)
         {
             callInstance1 = false;
             output6 = 0;
         }
-        if (output7 == currentIn && callInstance7 && currentOut == 7)
+        if (output7 == HoleNumBValue && callInstance7 && HoleNumTValue == 7)
         {
             callInstance1 = false;
             output7 = 0;
         }
-        if (output8 == currentIn && callInstance8 && currentOut == 8)
+        if (output8 == HoleNumBValue && callInstance8 && HoleNumTValue == 8)
         {
             callInstance1 = false;
             output8 = 0;
