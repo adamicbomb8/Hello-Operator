@@ -11,11 +11,13 @@ public class Timerscript : MonoBehaviour
     [SerializeField] private GameObject endScreenPanel;
     [SerializeField] private GameObject restartButton;
     [SerializeField] TextMeshProUGUI finalScoreText;
+    [SerializeField] TextMeshProUGUI HowYaDid;
 
     public int scoreInt;
 
     void Start()
     {
+        Time.timeScale = 1f;
         currentTime = 61;   
         endScreenPanel.SetActive(false);
         restartButton.SetActive(false);
@@ -40,6 +42,19 @@ public class Timerscript : MonoBehaviour
             Time.timeScale = 0f;
             endScreenPanel.SetActive(true);
             restartButton.SetActive(true);
+
+            if (scoreInt <= 29)
+            {
+                HowYaDid.text = ("FIRED");
+            }
+            else if (scoreInt >= 30 && scoreInt <= 35)
+            {
+                HowYaDid.text = ("Promotion!");
+            }
+            else if (scoreInt >= 37)
+            {
+                HowYaDid.text = ("Better than the founder!");
+            }
 
             finalScoreText.text = ("Calls Total: " + scoreInt);
         }

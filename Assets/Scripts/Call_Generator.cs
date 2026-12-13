@@ -102,8 +102,9 @@ public class Call_Generator : MonoBehaviour
     {
 
 
+
         //set Random time
-        RandomTime = Random.Range(2, 5);
+        RandomTime = Random.Range(0.5f, 2);
 
         callInstance1 = false;
         callInstance2 = false;
@@ -119,6 +120,7 @@ public class Call_Generator : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        callChecker();
 
         HoleNumT = FindFirstObjectByType<Toggle_Logic>();
         HoleNumB = FindFirstObjectByType<Toggle_Logic_Bottom>();
@@ -146,7 +148,7 @@ public class Call_Generator : MonoBehaviour
         else
         {
             //make new time for Random timer
-            RandomTime = Random.Range(2, 5);
+            RandomTime = Random.Range(0.5f, 3);
             
             //if there is no overflow it can make another call when timer done
             if (Overflow == false)
@@ -155,10 +157,13 @@ public class Call_Generator : MonoBehaviour
                 CallComingFromBool();
                 CallNeeds();
             }
-        }
+        
         callChecker();
+    
+        }
 
-        ScoreBoard.text = ("Calls: " + score);
+
+        ScoreBoard.text = ("Calls: ")+ score + ("/30");
 
         
         
@@ -167,35 +172,35 @@ public class Call_Generator : MonoBehaviour
     //calls needs logic
     public void CallComingFromBool()
     {
-        if (topHoleCall == 1)
+        if (CallComingIn.Contains(1))
         {
             callInstance1 = true;
         }
-        else if (topHoleCall == 2)
+        if (CallComingIn.Contains(2))
         {
             callInstance2 = true;
         }
-        else if (topHoleCall == 3)
+        if (CallComingIn.Contains(3))
         {
             callInstance3 = true;
         }
-        else if (topHoleCall == 4)
+        if (CallComingIn.Contains(4))
         {
             callInstance4 = true;
         }
-        else if (topHoleCall == 5)
+        if (CallComingIn.Contains(5))
         {
             callInstance5 = true;
         }
-        else if (topHoleCall == 6)
+        if (CallComingIn.Contains(6))
         {
             callInstance6 = true;
         }
-        else if (topHoleCall == 7)
+        if (CallComingIn.Contains(7))
         {
             callInstance7 = true;
         }
-        else if (topHoleCall == 8)
+        if (CallComingIn.Contains(8))
         {
             callInstance8 = true;
         }
@@ -219,6 +224,7 @@ public class Call_Generator : MonoBehaviour
             score += 1;
             callInstance1 = false;
             alreadyRandomizedCall1 = false;
+            CallComingIn.Remove(1);
         }
         if (output2 == HoleNumBValue && callInstance2 && HoleNumTValue == 2)
         {
@@ -228,6 +234,7 @@ public class Call_Generator : MonoBehaviour
             score += 1;
             callInstance2 = false;
             alreadyRandomizedCall2 = false;
+            CallComingIn.Remove(2);
         }
         if (output3 == HoleNumBValue && callInstance3 && HoleNumTValue == 3)
         {
@@ -237,6 +244,7 @@ public class Call_Generator : MonoBehaviour
             score += 1;
             callInstance3 = false;
             alreadyRandomizedCall3 = false;
+            CallComingIn.Remove(3);
         }
         if (output4 == HoleNumBValue && callInstance4 && HoleNumTValue == 4)
         {
@@ -246,6 +254,7 @@ public class Call_Generator : MonoBehaviour
             score += 1;
             callInstance4 = false;
             alreadyRandomizedCall4 = false;
+            CallComingIn.Remove(4);
         }
         if (output5 == HoleNumBValue && callInstance5 && HoleNumTValue == 5)
         {
@@ -255,6 +264,7 @@ public class Call_Generator : MonoBehaviour
             score += 1;
             callInstance5 = false;
             alreadyRandomizedCall5 = false;
+            CallComingIn.Remove(5);
         }
         if (output6 == HoleNumBValue && callInstance6 && HoleNumTValue == 6)
         {
@@ -264,6 +274,7 @@ public class Call_Generator : MonoBehaviour
             score += 1;
             callInstance6 = false;
             alreadyRandomizedCall6 = false;
+            CallComingIn.Remove(6);
         }
         if (output7 == HoleNumBValue && callInstance7 && HoleNumTValue == 7)
         {
@@ -273,6 +284,7 @@ public class Call_Generator : MonoBehaviour
             score += 1;
             callInstance7 = false;
             alreadyRandomizedCall7 = false;
+            CallComingIn.Remove(7);
         }
         if (output8 == HoleNumBValue && callInstance8 && HoleNumTValue == 8)
         {
@@ -282,6 +294,7 @@ public class Call_Generator : MonoBehaviour
             score += 1;
             callInstance8 = false;
             alreadyRandomizedCall8 = false;
+            CallComingIn.Remove(8);
         }
     }
 
@@ -295,7 +308,7 @@ public class Call_Generator : MonoBehaviour
             dial1 = Random.Range(1, 12);
             needs1.text = (output1 + "");
             alreadyRandomizedCall1 = true;
-            CallComingIn.Remove(1);
+            
         }
         if (callInstance2 && !alreadyRandomizedCall2)
         {
@@ -303,7 +316,7 @@ public class Call_Generator : MonoBehaviour
             dial2 = Random.Range(1, 12);
             needs2.text = (output2 + "");
             alreadyRandomizedCall2 = true;
-            CallComingIn.Remove(2);
+
         }
         if (callInstance3 && !alreadyRandomizedCall3)
         {
@@ -311,7 +324,7 @@ public class Call_Generator : MonoBehaviour
             dial3 = Random.Range(1, 12);
             needs3.text = (output3 + "");
             alreadyRandomizedCall3 = true;
-            CallComingIn.Remove(3);
+
         }
         if (callInstance4 && !alreadyRandomizedCall4)
         {
@@ -319,7 +332,7 @@ public class Call_Generator : MonoBehaviour
             dial4 = Random.Range(1, 12);
             needs4.text = (output4 + "");
             alreadyRandomizedCall4 = true;
-            CallComingIn.Remove(4);
+
         }
         if (callInstance5 && !alreadyRandomizedCall5)
         {
@@ -327,7 +340,7 @@ public class Call_Generator : MonoBehaviour
             dial5 = Random.Range(1, 12);
             needs5.text = (output5 + "");
             alreadyRandomizedCall5 = true;
-            CallComingIn.Remove(5);
+
         }
         if (callInstance6 && !alreadyRandomizedCall6)
         {
@@ -335,7 +348,7 @@ public class Call_Generator : MonoBehaviour
             dial6 = Random.Range(1, 12);
             needs6.text = (output6 + "");
             alreadyRandomizedCall6 = true;
-            CallComingIn.Remove(6);
+
         }
         if (callInstance7 && !alreadyRandomizedCall7)
         {
@@ -343,7 +356,7 @@ public class Call_Generator : MonoBehaviour
             dial7 = Random.Range(1, 12);
             needs7.text = (output7 + "");
             alreadyRandomizedCall7 = true;
-            CallComingIn.Remove(7);
+
         }
         if (callInstance8 && !alreadyRandomizedCall8)
         {
@@ -351,7 +364,7 @@ public class Call_Generator : MonoBehaviour
             dial8 = Random.Range(1, 12);
             needs8.text = (output8 + "");
             alreadyRandomizedCall8 = true;
-            CallComingIn.Remove(8);
+
         }
     }
 
@@ -380,6 +393,7 @@ public class Call_Generator : MonoBehaviour
             //used for call needs
             int topHoleCall = callComing; 
             CallComingFromBool();
+            callChecker();
             return (callComing);   
         }
         else if(Overflow == true);
