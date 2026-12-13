@@ -56,17 +56,16 @@ public class Call_Generator : MonoBehaviour
 
     [Header("Current State")]
 
-    [SerializeField] private HoleChecker1 CurrentInput;
-    [SerializeField] private HoleChecker1 CurrentOutput;
-    [SerializeField] private HoleChecker1 CurrentDial;
+    [SerializeField] private Info_Tracker CurrentInput;
+    [SerializeField] private Info_Tracker CurrentOutput;
+    [SerializeField] private Info_Tracker CurrentDial;
 
-
+    public int testNum;
 
     void Start()
     {
-        CurrentOutput = GetComponent<HoleChecker1>();
-        CurrentDial = GetComponent<HoleChecker1>();
-        CurrentInput = GetComponent<HoleChecker1>();
+        CurrentOutput = GetComponent<Info_Tracker>();
+
         
         //set Random time
         RandomTime = Random.Range(3, 10);
@@ -85,6 +84,8 @@ public class Call_Generator : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+
 
         //how many calls there are 0-8
         Calls = CallComingIn.Count;        
@@ -116,6 +117,8 @@ public class Call_Generator : MonoBehaviour
                 Call();
                 CallComingFromBool();
                 CallNeeds();
+
+                Debug.Log("test num" + testNum);
             }
         }
         
