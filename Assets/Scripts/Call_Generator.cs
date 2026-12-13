@@ -92,12 +92,18 @@ public class Call_Generator : MonoBehaviour
     [SerializeField] public TextMeshProUGUI ScoreBoard;
     [SerializeField] public int score;
 
+
+    public int GetValue()
+    {
+        return score; // Return the value of holeNumT
+    }
+
     void Start()
     {
 
 
         //set Random time
-        RandomTime = Random.Range(3, 5);
+        RandomTime = Random.Range(2, 5);
 
         callInstance1 = false;
         callInstance2 = false;
@@ -140,7 +146,7 @@ public class Call_Generator : MonoBehaviour
         else
         {
             //make new time for Random timer
-            RandomTime = Random.Range(3, 5);
+            RandomTime = Random.Range(2, 5);
             
             //if there is no overflow it can make another call when timer done
             if (Overflow == false)
@@ -153,6 +159,8 @@ public class Call_Generator : MonoBehaviour
         callChecker();
 
         ScoreBoard.text = ("Calls: " + score);
+
+        
         
     }
 

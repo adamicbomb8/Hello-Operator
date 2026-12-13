@@ -8,21 +8,25 @@ public class Timerscript : MonoBehaviour
     public bool timerOver;
 
     [SerializeField] Call_Generator score;
-    [SerializeField] TextMeshProUGUI EndScore;
     [SerializeField] private GameObject endScreenPanel;
-    [SerializeField] private TextMeshProUGUI finalScoreText;
+    [SerializeField] private GameObject restartButton;
+    [SerializeField] TextMeshProUGUI finalScoreText;
+
+    public int scoreInt;
 
     void Start()
     {
         currentTime = 61;   
         endScreenPanel.SetActive(false);
+        restartButton.SetActive(false);
+        
     }
 
     void Update()
     {
 
+        int scoreInt = score.GetValue();
 
-        score = FindFirstObjectByType<Call_Generator>();
 
 
 
@@ -35,8 +39,9 @@ public class Timerscript : MonoBehaviour
             currentTime = 0;
             Time.timeScale = 0f;
             endScreenPanel.SetActive(true);
+            restartButton.SetActive(true);
 
-            EndScore.text = ("Calls Total: " + score);
+            finalScoreText.text = ("Calls Total: " + scoreInt);
         }
 
         
