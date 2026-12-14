@@ -81,6 +81,8 @@ public class Call_Generator : MonoBehaviour
     
     [SerializeField] public TextMeshProUGUI ScoreBoard;
     [SerializeField] public TextMeshProUGUI OverflowBoard;
+
+    [SerializeField] private float OverflowTimer;
     [SerializeField] public int score;
 
 
@@ -92,6 +94,7 @@ public class Call_Generator : MonoBehaviour
     void Start()
     {
 
+        OverflowTimer = 2;
 
         //set Random time
         RandomTime = Random.Range(0.5f, 1);
@@ -122,6 +125,17 @@ public class Call_Generator : MonoBehaviour
             OverflowBoard.text = ("");
         }
 
+        if (OverflowTimer > 0.1f)
+        {
+            OverflowTimer -= Time.deltaTime;
+        }
+        else if (Overflow && score > 0)
+        {
+            score -= 1;
+            OverflowTimer = 2;
+        }
+
+
         //Random timer
         if (RandomTime > 0.1f)
         {
@@ -142,7 +156,6 @@ public class Call_Generator : MonoBehaviour
             else if (score > 0)
             {
                 OverflowBoard.text = ("Overflow");
-                score -= 1;
             }
         }
         callChecker();
