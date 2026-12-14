@@ -103,7 +103,7 @@ ScriptedImporter:
     addShadowCasters: 0
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
-  platformSettingsDirtyTick: 639328448108602645
+  platformSettingsDirtyTick: 639328489625331059
   singleSpriteImportData:
   - name: 
     originalName: 
@@ -139,7 +139,7 @@ ScriptedImporter:
       y: 4
       width: 81
       height: 10
-    spriteID: bdb7681af63ee73489413856db04ba36
+    spriteID: 7ca500c4abd3d4348b78d916b22fe4fb
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -171,7 +171,7 @@ ScriptedImporter:
         y: 6
         width: 81
         height: 10
-      spriteId: bdb7681af63ee73489413856db04ba36
+      spriteId: 7ca500c4abd3d4348b78d916b22fe4fb
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
