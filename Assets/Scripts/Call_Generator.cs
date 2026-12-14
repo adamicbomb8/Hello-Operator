@@ -80,6 +80,7 @@ public class Call_Generator : MonoBehaviour
     [Header("Score")]
     
     [SerializeField] public TextMeshProUGUI ScoreBoard;
+    [SerializeField] public TextMeshProUGUI OverflowBoard;
     [SerializeField] public int score;
 
 
@@ -93,7 +94,7 @@ public class Call_Generator : MonoBehaviour
 
 
         //set Random time
-        RandomTime = Random.Range(0.5f, 2);
+        RandomTime = Random.Range(0.5f, 1);
 
     }
 
@@ -112,28 +113,36 @@ public class Call_Generator : MonoBehaviour
         {
             //overflow is if there are no more calls able to exist
             Overflow = true;
+            OverflowBoard.text = ("Overflow");
         }
         else
         {
             //calls can still be made
             Overflow = false;
+            OverflowBoard.text = ("");
         }
 
         //Random timer
-        if (RandomTime > 0.1)
+        if (RandomTime > 0.1f)
         {
             RandomTime -= Time.deltaTime;
         }
         else
         {
             //make new time for Random timer
-            RandomTime = Random.Range(0.5f, 3);
+            RandomTime = Random.Range(0.5f, 1.75f);
             
             //if there is no overflow it can make another call when timer done
             if (Overflow == false)
             {
                 Call();
                 CallNeeds();
+                
+            }
+            else if (score > 0)
+            {
+                OverflowBoard.text = ("Overflow");
+                score -= 1;
             }
         }
         callChecker();
