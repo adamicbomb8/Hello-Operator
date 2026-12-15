@@ -43,15 +43,15 @@ public class Timerscript : MonoBehaviour
             endScreenPanel.SetActive(true);
             restartButton.SetActive(true);
 
-            if (scoreInt <= 29)
+            if (scoreInt <= 44)
             {
                 HowYadid.text = ("FIRED");
             }
-            else if (scoreInt >= 30 && scoreInt <= 36)
+            else if (scoreInt >= 45 && scoreInt <= 53)
             {
                 HowYadid.text = ("Quota Complete");
             }
-            else if (scoreInt >= 40)
+            else if (scoreInt >= 54)
             {
                 HowYadid.text = ("Better than the founder!");
             }

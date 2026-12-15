@@ -160,7 +160,7 @@ public class Call_Generator : MonoBehaviour
         }
         callChecker();
 
-        ScoreBoard.text = ("Calls: " + score + "/30");
+        ScoreBoard.text = ("Calls: " + score + "/45");
 
         
         

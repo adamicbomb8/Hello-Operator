@@ -360,16 +360,15 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &89663158
-Transform:
+--- !u!224 &89663158
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 89663157}
-  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.8, z: -5.531519}
+  m_LocalPosition: {x: 0, y: 0, z: -5.531519}
   m_LocalScale: {x: 0.53085595, y: 0.53085595, z: 0.53085595}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -383,6 +382,11 @@ Transform:
   - {fileID: 98374190}
   m_Father: {fileID: 253114886}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 3.800003}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &98374189
 GameObject:
   m_ObjectHideFlags: 0
@@ -3236,16 +3240,15 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &790642391
-Transform:
+--- !u!224 &790642391
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 790642390}
-  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -400, y: -225.08293, z: -5.531519}
+  m_LocalPosition: {x: 0, y: 0, z: -5.531519}
   m_LocalScale: {x: 0.53085595, y: 0.53085595, z: 0.53085595}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3259,6 +3262,11 @@ Transform:
   - {fileID: 1684640593}
   m_Father: {fileID: 253114886}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -400, y: -225.08293}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &790853903
 GameObject:
   m_ObjectHideFlags: 0
@@ -4638,6 +4646,7 @@ MonoBehaviour:
   needs8: {fileID: 1684640594}
   ScoreBoard: {fileID: 1935405854}
   OverflowBoard: {fileID: 771143300}
+  OverflowTimer: 0
   score: 0
 --- !u!1 &1363917261
 GameObject:
